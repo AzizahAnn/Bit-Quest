@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kenali bobot bit | Bit-Quest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="merek" href="index.html"><span class="logo" aria-hidden="true">B</span> Bit-Quest</a>
+    <nav aria-label="Navigasi utama">
+      <a href="materi.html" aria-current="page">Materi</a>
+      <a href="rekap.html">Rekap</a>
+    </nav>
+  </header>
+  <main>
+<section class="panel materi" aria-labelledby="judul-materi">
+  <p class="merek">Modul 1 · Biner dan desimal</p>
+  <h1 id="judul-materi">Kenali bobot bit</h1>
+
+  <p>
+    Pada kode biner 4 digit, bobot dari kiri ke kanan adalah
+    <strong>8, 4, 2, dan 1</strong>. Jika digitnya <strong>1</strong>,
+    ambil bobotnya. Jika digitnya <strong>0</strong>, lewati bobotnya.
+  </p>
+
+  <table class="contoh-bit">
+    <caption>Contoh membaca kode 0101</caption>
+    <tbody>
+      <tr>
+        <th scope="row">Bobot</th>
+        <td>8</td>
+        <td>4</td>
+        <td>2</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <th scope="row">Digit</th>
+        <td>0</td>
+        <td class="digit-aktif">1</td>
+        <td>0</td>
+        <td class="digit-aktif">1</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>0101<sub>2</sub> = 4 + 1 = 5<sub>10</sub></strong></p>
+  <p>
+    Kamu juga bisa mulai dari angka 5. Karena <strong>5 = 4 + 1</strong>,
+    isi posisi bobot 4 dan 1 dengan angka 1. Hasilnya <strong>0101</strong>.
+  </p>
+
+  <a class="tombol-materi" href="simulasi.html">Coba susun angka 13</a>
+</section>
+  </main>
+</body>
+</html>

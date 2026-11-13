@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misi Biner–Desimal | Bit-Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="penyimpanan.js" defer></script>
+  <script src="misi.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="merek" href="index.html"><span class="logo" aria-hidden="true">B</span> Bit-Quest</a>
+    <nav aria-label="Navigasi utama">
+      <a href="materi.html">Materi</a>
+      <a href="rekap.html">Rekap</a>
+    </nav>
+  </header>
+  <main>
+<section id="kuis" class="panel materi">
+  <h1>Misi Biner–Desimal</h1>
+  <p id="progres"></p>
+  <progress id="bar-misi" max="5" value="0" aria-label="Soal yang sudah dikerjakan"></progress>
+
+  <form id="form-kuis">
+    <label id="soal" for="jawaban"></label>
+    <p>
+      <input id="jawaban" type="text" inputmode="numeric"
+             pattern="[0-9]+" required autocomplete="off" placeholder="Ketik jawabanmu">
+    </p>
+    <button type="submit">Cek jawaban</button>
+  </form>
+
+  <p id="umpan-balik" role="status"></p>
+  <button type="button" id="lanjut-soal" hidden>Soal berikutnya</button>
+  <div class="aksi">
+    <a class="tombol-materi" id="lihat-rekap" href="rekap.html" hidden>Lihat rekap</a>
+    <button type="button" id="ulang-misi" hidden>Ulangi misi</button>
+  </div>
+</section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Susun angka 13 | Bit-Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="simulasi.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="merek" href="index.html"><span class="logo" aria-hidden="true">B</span> Bit-Quest</a>
+    <nav aria-label="Navigasi utama">
+      <a href="materi.html">Materi</a>
+      <a href="rekap.html">Rekap</a>
+    </nav>
+  </header>
+  <main>
+    <section class="misi">
+      <div>
+        <h1 id="judul-tantangan" tabindex="-1">Susun angka 13</h1>
+        <p>
+          Tekan sakelar untuk mengubah 0 menjadi 1 atau sebaliknya.
+          Jumlahkan bobot sakelar yang menyala sampai mencapai 13.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="sakelar">
+          <div class="bit">
+            <button type="button" data-bobot="8" aria-label="Sakelar bobot 8" aria-pressed="false">0</button>
+            <span>8</span>
+          </div>
+          <div class="bit">
+            <button type="button" data-bobot="4" aria-label="Sakelar bobot 4" aria-pressed="false">0</button>
+            <span>4</span>
+          </div>
+          <div class="bit">
+            <button type="button" data-bobot="2" aria-label="Sakelar bobot 2" aria-pressed="false">0</button>
+            <span>2</span>
+          </div>
+          <div class="bit">
+            <button type="button" data-bobot="1" aria-label="Sakelar bobot 1" aria-pressed="false">0</button>
+            <span>1</span>
+          </div>
+        </div>
+
+        <p id="hasil">0000 → 0</p>
+        <button type="button" id="cek-kode">Cek kode</button>
+        <p id="pesan" role="status"></p>
+        <a class="tombol-materi" id="mulai-misi" href="misi.html" hidden>Mulai misi</a>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
