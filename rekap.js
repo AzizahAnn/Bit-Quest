@@ -11,3 +11,14 @@ function tampilkanRekap() {
 }
 
 window.addEventListener("pageshow", tampilkanRekap);
+
+window.addEventListener("pageshow", () => {
+  const hasil = bacaSumatif();
+  const bolehMulai = Boolean(bacaRekap());
+  document.querySelector("#buka-sumatif").hidden = !bolehMulai;
+  document.querySelector("#info-sumatif").hidden = bolehMulai;
+  if (hasil) {
+    document.querySelector("#rekap-sumatif").textContent =
+      "Percobaan terakhir: " + ringkasanSumatif(hasil);
+  }
+});

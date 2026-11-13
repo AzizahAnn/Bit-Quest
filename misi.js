@@ -38,6 +38,7 @@ const soal = document.querySelector("#soal");
 const inputJawaban = document.querySelector("#jawaban");
 const umpanBalik = document.querySelector("#umpan-balik");
 const lanjutSoal = document.querySelector("#lanjut-soal");
+const lanjutSumatif = document.querySelector("#lanjut-sumatif");
 const lihatRekap = document.querySelector("#lihat-rekap");
 const ulangMisi = document.querySelector("#ulang-misi");
 
@@ -59,6 +60,7 @@ function tampilkanSoal() {
   lanjutSoal.hidden = true;
   ulangMisi.hidden = true;
   lihatRekap.hidden = true;
+  lanjutSumatif.hidden = true;
   inputJawaban.focus();
 }
 
@@ -98,7 +100,8 @@ function tampilkanHasil() {
   ulangMisi.hidden = false;
   lihatRekap.hidden = false;
   if (!tersimpan) umpanBalik.textContent += " Browser tidak dapat menyimpan rekap.";
-  lihatRekap.focus();
+  lanjutSumatif.hidden = !tersimpan;
+  (tersimpan ? lanjutSumatif : lihatRekap).focus();
 }
 
 ulangMisi.addEventListener("click", mulaiMisi);

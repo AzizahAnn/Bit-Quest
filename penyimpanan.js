@@ -20,3 +20,28 @@ function simpanRekap(baru) {
     return false;
   }
 }
+
+const kunciSumatif = "bit-quest-sumatif-modul-1";
+
+function bacaSumatif() {
+  try {
+    return JSON.parse(localStorage.getItem(kunciSumatif));
+  } catch {
+    return null;
+  }
+}
+
+function simpanSumatif(hasil) {
+  try {
+    localStorage.setItem(kunciSumatif, JSON.stringify(hasil));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function ringkasanSumatif(hasil) {
+  const nilai = new Intl.NumberFormat("id-ID").format(hasil.nilai);
+  const status = hasil.nilai >= 75 ? "Tuntas" : "Belum tuntas";
+  return `${hasil.benar}/8 benar · Nilai ${nilai}/100 · ${status}`;
+}

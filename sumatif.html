@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penilaian akhir | Bit-Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="penyimpanan.js" defer></script>
+  <script src="sumatif.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="merek" href="index.html"><span class="logo" aria-hidden="true">B</span> Bit-Quest</a>
+    <nav aria-label="Navigasi utama">
+      <a href="materi.html">Materi</a>
+      <a href="rekap.html">Rekap</a>
+    </nav>
+  </header>
+  <main>
+    <section class="panel materi sumatif">
+      <p class="merek">Penilaian sumatif · Modul 1</p>
+      <h1>Penilaian akhir biner–desimal</h1>
+      <p>Jawab delapan soal mandiri tanpa petunjuk. Periksa semua jawaban sebelum mengirim. Targetnya 6 dari 8 benar, setara nilai 75.</p>
+      <p id="syarat-sumatif" hidden>Selesaikan misi formatif terlebih dahulu.</p>
+      <form id="form-sumatif" hidden>
+        <div id="soal-sumatif"></div>
+        <button type="submit">Kirim semua jawaban</button>
+      </form>
+      <p id="hasil-sumatif" role="status"></p>
+      <a class="tautan" href="rekap.html">Kembali ke rekap</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -180,3 +180,29 @@ fieldset input { accent-color: var(--purple); }
 .latihan-jalur { margin-block: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; }
 .latihan-jalur h2 { margin: 0; font-size: 1.2rem; }
 summary { cursor: pointer; font-weight: 700; color: var(--purple-dark); }
+
+#soal-sumatif label { display: block; font-weight: 750; }
+#soal-sumatif input {
+  display: block;
+  width: min(100%, 220px);
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 2px solid #9e87ca;
+  border-radius: 12px;
+  background: #faf7ff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.alur-penilaian { margin-top: clamp(32px, 5vw, 56px); }
+.kartu-penilaian { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.kartu-penilaian h3 { margin: 0; font-size: 1.3rem; }
+.formatif { border-top: 5px solid #4b956f; }
+.sumatif { border-top: 5px solid #8661cf; }
+.kartu-penilaian .formatif { background: #effcf5; }
+.kartu-penilaian .sumatif { background: #f5efff; }
+.status-penilaian { color: var(--muted); font-weight: 700; }
+@media (max-width: 640px) {
+  .kartu-penilaian { grid-template-columns: 1fr; }
+}

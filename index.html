@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beranda | Bit-Quest</title>
   <link rel="stylesheet" href="style.css">
+  <script src="penyimpanan.js" defer></script>
+  <script src="beranda.js" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -34,6 +36,23 @@
           <div class="bit"><span class="digit digit-aktif">1</span>1</div>
         </div>
         <p class="kode">1101 → 8 + 4 + 1 = 13</p>
+      </div>
+    </section>
+
+    <section class="alur-penilaian" aria-labelledby="judul-penilaian">
+      <h2 id="judul-penilaian">Penilaian Modul 1</h2>
+      <div class="kartu-penilaian">
+        <article class="panel formatif">
+          <h3>⭐ Latihan formatif</h3>
+          <p>5 soal dengan petunjuk. Ulangi misi untuk meningkatkan bintang terbaikmu.</p>
+          <a id="buka-formatif" class="tombol-materi" href="cek-awal.html">Mulai alur belajar</a>
+        </article>
+        <article class="panel sumatif">
+          <h3>📝 Penilaian sumatif</h3>
+          <p>8 soal mandiri. Nilai tuntas mulai dari 75.</p>
+          <p id="status-sumatif" class="status-penilaian">🔒 Selesaikan latihan formatif untuk membuka penilaian ini.</p>
+          <a id="mulai-sumatif" class="tombol-materi" href="sumatif.html" hidden>Mulai penilaian akhir</a>
+        </article>
       </div>
     </section>
   </main>
