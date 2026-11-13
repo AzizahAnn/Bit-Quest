@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kenali bobot bit | Bit-Quest</title>
   <link rel="stylesheet" href="style.css">
+  <script src="jalur.js" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -19,6 +20,7 @@
   <p class="merek">Modul 1 · Biner dan desimal</p>
   <h1 id="judul-materi">Kenali bobot bit</h1>
 
+  <div data-pendamping></div>
   <p>
     Pada kode biner 4 digit, bobot dari kiri ke kanan adalah
     <strong>8, 4, 2, dan 1</strong>. Jika digitnya <strong>1</strong>,
@@ -51,7 +53,18 @@
     isi posisi bobot 4 dan 1 dengan angka 1. Hasilnya <strong>0101</strong>.
   </p>
 
-  <a class="tombol-materi" href="simulasi.html">Coba susun angka 13</a>
+  <div id="latihan-jalur" class="latihan-jalur" hidden>
+    <h2>Latihan sebelum simulasi</h2>
+    <p id="tantangan-jalur"></p>
+    <details>
+      <summary>Lihat pembahasan</summary>
+      <p id="bahas-jalur"></p>
+    </details>
+  </div>
+  <div class="aksi">
+    <a class="tombol-materi" href="simulasi.html">Coba susun angka 13</a>
+    <a class="tautan" href="cek-awal.html">Cek kemampuan awal</a>
+  </div>
 </section>
   </main>
 </body>
