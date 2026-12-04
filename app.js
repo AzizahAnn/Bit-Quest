@@ -45,6 +45,7 @@ function validResult(value, max) {
 const profile = read("bit-quest-petualangan", {});
 let mode = ["visual", "audio", "coba"].includes(profile.mode) ? profile.mode : "visual";
 let level = ["dasar", "standar", "lanjutan"].includes(profile.level) ? profile.level : "dasar";
+if (diagnosticResult()) level = diagnosticResult().level;
 const levelNames = { dasar: "Bantuan langkah demi langkah", standar: "Latihan dua arah", lanjutan: "Tantangan prediksi" };
 
 function toast(message) {
@@ -105,25 +106,18 @@ function renderChoices() {
 }
 
 function renderPretest() {
-  const questions = [
-    ["Bobot bit paling kanan adalah…", ["8", "1", "4"], "1"],
-    ["Nilai desimal dari 0110 adalah…", ["4", "8", "6"], "6"],
-    ["Kode biner 4 digit untuk 11 adalah…", ["1101", "1011", "0111"], "1011"]
-  ];
-  app.innerHTML = '<div class="form-width">' + heading("Cek awal", "Bit ingin mengenalmu", "Jawab tiga soal ini agar Bit bisa menyiapkan bantuan. Hasilnya tidak masuk nilai akhir.") +
-    '<form id="pretest" class="card">' + questions.map(([question, options], i) =>
-      '<fieldset><legend>' + (i + 1) + '. ' + question + '</legend>' + options.map(value => '<label><input type="radio" required name="q' + i + '" value="' + value + '">' + value + '</label>').join("") + '</fieldset>').join("") +
-    '<button type="submit">Temukan jalurku →</button></form></div>';
-  document.querySelector("#pretest").addEventListener("submit", event => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const correct = questions.filter((question, i) => form.get("q" + i) === question[2]).length;
-    level = correct < 2 ? "dasar" : correct === 2 ? "standar" : "lanjutan";
-    setProfile();
-    app.innerHTML = '<div class="form-width">' + heading("Jalurmu siap", "Ayo belajar bersama Bit!", "Rekomendasi bantuan berdasarkan hasil cek awalmu.") +
-      guide(correct + " dari 3 jawaban tepat. " + levelNames[level] + " sudah siap untukmu.") +
-      '<div class="actions"><a class="btn" href="materi.html">Mulai belajar →</a><a class="textlink" href="cek-awal.html">Ulangi cek awal</a></div></div>';
-    say(correct + " dari 3 jawaban tepat. Ayo kita mulai!", "happy");
+  const questions=diagnosticBank[moduleId];
+  const previous=diagnosticResult();
+  app.innerHTML='<div class="form-width">'+heading("Cek awal · Modul "+moduleId, "Bit ingin mengenalmu", "Jawab lima soal sesuai pulau ini. Hasilnya hanya untuk rekomendasi, bukan nilai akhir.")+
+    (previous?'<p class="notice">Cek awal terakhir: '+previous.score+'/5 · Jalur '+adaptiveNames[previous.level]+'</p>':'')+
+    '<form id="pretest" class="card">'+questions.map(([question,options],i)=>'<fieldset><legend>'+(i+1)+'. '+question+'</legend>'+options.map((value,j)=>'<label><input type="radio" required name="q'+i+'" value="'+j+'">'+value+'</label>').join('')+'</fieldset>').join('')+'<button type="submit">Temukan jalurku →</button></form></div>';
+  document.querySelector('#pretest').addEventListener('submit',event=>{
+    event.preventDefault();const form=new FormData(event.currentTarget);
+    const result=diagnose(moduleId,questions.map((_,i)=>Number(form.get('q'+i))));
+    level=result.level; const stored=save('bit-quest-diagnostik-v1',result);setProfile();
+    app.innerHTML='<div class="form-width">'+heading('Jalur '+adaptiveNames[level], 'Ayo belajar bersama Bit!', 'Rekomendasi dari hasil cek awal modul ini.')+guide(result.score+' dari 5 jawaban tepat. '+levelNames[level]+'.')+
+      '<section class="card"><h2>Bekal belajarmu</h2>'+ (result.missed.length?'<ul>'+result.missed.map(i=>'<li>'+questions[i][4]+' · bagian '+(questions[i][3]+1)+'</li>').join('')+'</ul>':'<p>Semua jawaban tepat. Coba tantangan prediksi di buku.</p>')+'<p>Semua materi dan penilaian tetap dapat diakses.</p>'+(!stored?'<p role="alert">Hasil tidak tersimpan; rekomendasi mungkin hilang setelah berpindah halaman.</p>':'')+'</section><div class="actions"><a class="btn" href="materi.html?modul='+moduleId+'">Mulai belajar →</a><a class="textlink" href="cek-awal.html?modul='+moduleId+'">Ulangi cek awal</a></div></div>';
+    app.querySelector('h1').setAttribute('tabindex','-1');app.querySelector('h1').focus();
   });
 }
 
@@ -245,7 +239,7 @@ function renderFormative() {
     } else {
       playBitEffect("wrong");
       wrong++;
-      const message = wrong >= 3 ? question.explain : question.hints[wrong - 1];
+      const message = adaptiveHint(question,wrong);
       say(message, "think");
       if (wrong >= 3) finishQuestion("Mari pelajari langkahnya. " + message);
       else { document.querySelector("#quiz-feedback").textContent = "Petunjuk: " + message; document.querySelector("#answer").select(); }
@@ -509,7 +503,7 @@ function renderLevelGame() {
   if(index>0&&!progress[index-1]){
     app.innerHTML=heading("Level terkunci","Mulai dari level sebelumnya","Selesaikan tiga ronde pada level sebelumnya.")+'<a class="btn" href="peta.html">Kembali ke peta</a>';return;
   }
-  let round=0,wrong=0,hints=0,done=false;
+  let round=0,wrong=0,hints=0,roundHints=0,done=false;
   let selected=Array(config.bits).fill(0);
   const targets=config.targets[index];
   const displayTarget=n=>moduleId==="1"?n+" desimal":index===0?n.toString(8)+" oktal":n.toString(16).toUpperCase()+" heksadesimal";
@@ -527,14 +521,14 @@ function renderLevelGame() {
     document.querySelector("#level-groups").textContent=moduleId==="3"?groupText(n):"Nilai panel: "+n+" desimal";
   }
   function begin(){
-    done=false;document.querySelector("#mission-window").classList.remove("activated");const target=targets[round];
+    done=false;roundHints=0;document.querySelector("#mission-window").classList.remove("activated");const target=targets[round];
     selected=(index===2?target-1:0).toString(2).padStart(config.bits,"0").split("").map(Number);
     if(index!==1)paintBits(selected);
     document.querySelectorAll("[data-weight],[data-card],#level-check,#level-hint").forEach(b=>{b.disabled=false;if(b.dataset.card)b.setAttribute("aria-pressed","false");});
     document.querySelector("#round-label").textContent="Ronde "+(round+1)+" / 3";
     document.querySelector("#level-target").textContent=displayTarget(target);
     document.querySelector("#level-progress").style.width=round/3*100+"%";
-    document.querySelector("#level-message").textContent="";
+    document.querySelector("#level-message").textContent=level==="dasar"?"Mulai dari bobot terbesar yang tidak melebihi target.":level==="lanjutan"?"Prediksi kode sebelum menyentuh panel.":"";
     document.querySelector("#level-next").hidden=true;
     say(index===2?"Panel dimulai dari "+(target-1)+". Ubah tepat satu sakelar.":"Capai target "+displayTarget(target)+".");
     update();
@@ -544,9 +538,10 @@ function renderLevelGame() {
   }));
   else wireBits(values=>{if(done)return;selected=values;update();});
   document.querySelector("#level-hint").addEventListener("click",()=>{
-    if(done)return;hints++;
+    if(done)return;hints++;roundHints++;
     const target=targets[round];
     const active=weights.filter(w=>(target&w)!==0);
+    if(level==="lanjutan"&&roundHints===1){say("Bandingkan target dengan nilai panel terlebih dahulu.","think");document.querySelector("#level-message").textContent="Periksa selisih dan bobot yang tersedia.";return;}
     say(index===2?"Nilai awal kurang satu. Cari sakelar bobot 1.":"Target membutuhkan bobot "+active.join(", ")+".","think");
     document.querySelector("#level-message").textContent=index===2?"Coba ubah bit paling kanan.":"Jumlahkan "+active.join(" + ")+".";
   });

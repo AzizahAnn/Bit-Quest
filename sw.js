@@ -1,7 +1,7 @@
 "use strict";
-const CACHE_NAME = "bit-quest-adventure-v10";
+const CACHE_NAME = "bit-quest-adventure-v11";
 const FILES = [
-  "./", "./audio.js", "./audio/transkrip.json", "./rewards.js", "./lesson1.js", "./lesson2.js", "./lesson3.js", "./bonus.html", "./hadiah.html", "./skor.html", "./profil.html", "./index.html", "./pilihan.html", "./cek-awal.html", "./materi.html",
+  "./", "./adaptive.js", "./audio.js", "./audio/transkrip.json", "./rewards.js", "./lesson1.js", "./lesson2.js", "./lesson3.js", "./bonus.html", "./hadiah.html", "./skor.html", "./profil.html", "./index.html", "./pilihan.html", "./cek-awal.html", "./materi.html",
   "./peta.html", "./simulasi.html", "./misi.html", "./sumatif.html", "./rekap.html",
   "./style.css", "./app.js", "./offline.js", "./manifest.webmanifest",
   ...Array.from({length:3},(_,m)=>Array.from({length:[12,16,12][m]},(_,i)=>"./audio/"+(m+1)+"-"+String(i+1).padStart(2,"0")+".mp3")).flat(),
