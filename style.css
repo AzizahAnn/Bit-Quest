@@ -1044,3 +1044,735 @@ input[type=text],textarea { background: #fcfdfc; border-color: #a9c6d6; color: #
 @media(max-width:850px){.journey-modules{grid-template-columns:1fr}}
 @media(max-width:480px){.journey-summary{grid-template-columns:1fr}.journey-module .actions{flex-wrap:wrap}}
 @media print{.journey-modules{display:block}.journey-module{break-inside:avoid;margin:10px 0}.journey-report button,.journey-report a{display:none!important}.journey-report{color:#111;background:#fff}.journey-report textarea{border:1px solid #aaa}}
+
+
+/* ==========================================
+   BIT-QUEST — AURORA SKY EXPEDITION
+   Tema langit malam, aurora dan bintang
+   ========================================== */
+
+:root {
+  --space: #090e24;
+  --space-blue: #182541;
+  --aurora-green: #76f4cb;
+  --aurora-blue: #72c8ff;
+  --aurora-purple: #b69afa;
+  --star-gold: #ffdb87;
+  --panel: #f5f6ff;
+  --ink: #202a45;
+  --muted: #52627c;
+  --border: #c9d2e9;
+  --purple: #6550ad;
+}
+
+/* ===== LATAR LANGIT DAN BINTANG ===== */
+
+body {
+  min-height: 100vh;
+  color: #eff3ff;
+  background-color: #090e24;
+  background-image:
+    radial-gradient(ellipse at 12% 5%,
+      #36d7a842, transparent 40%),
+    radial-gradient(ellipse at 85% 12%,
+      #7967e84d, transparent 42%),
+    radial-gradient(ellipse at 50% 40%,
+      #377fb332, transparent 60%),
+    radial-gradient(circle,
+      #ffffffbb 1px, transparent 1.6px),
+    radial-gradient(circle,
+      #b9e9ff88 1px, transparent 1.7px),
+    linear-gradient(165deg,
+      #090e24, #17233e 55%, #232749);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    137px 131px,
+    219px 197px,
+    100% 100%;
+  background-position:
+    center, center, center,
+    12px 20px, 70px 40px, center;
+  background-attachment: fixed;
+}
+
+main {
+  color: #edf2ff;
+}
+
+main > h1,
+main > h2 {
+  color: #f5f5ff;
+}
+
+.eyebrow {
+  color: #285d72;
+  letter-spacing: .14em;
+}
+
+main > .eyebrow,
+.form-width > .eyebrow,
+main > .lead {
+  color: #c0f4e9;
+}
+
+.lead {
+  line-height: 1.8;
+}
+
+/* ===== HEADER DAN NAVIGASI ===== */
+
+header {
+  background: #10182ff5;
+  border-bottom: 1px solid #637ab66b;
+  box-shadow: 0 4px 24px #00000030;
+}
+
+header a,
+header nav a {
+  color: #e3eaff;
+}
+
+header nav a:hover {
+  color: #8cf5dc;
+}
+
+.brandmark {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg, #6553a9, #326d9b
+  );
+  border: 1px solid #b6afff;
+  box-shadow: 0 0 16px #a48cff40;
+}
+
+.footer {
+  color: #c0cae7;
+}
+
+/* ===== ILUSTRASI BERANDA ===== */
+
+.hero-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 15%,
+      #69efba55, transparent 50%),
+    radial-gradient(ellipse at 85% 5%,
+      #9d7bf755, transparent 45%),
+    radial-gradient(circle at 50% 70%,
+      #346b9d60, transparent 55%),
+    linear-gradient(160deg,
+      #0c142c, #202b4a);
+  border: 1px solid #758ac4;
+  border-radius: 24px;
+  box-shadow:
+    0 20px 50px #00000040,
+    inset 0 0 30px #728af21a;
+}
+
+/* Lapisan bintang pada ilustrasi */
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle,
+      #ffffffbb 1px, transparent 1.7px),
+    radial-gradient(circle,
+      #c2f4ff88 1px, transparent 1.8px);
+  background-size: 73px 89px, 151px 127px;
+  background-position: 10px 5px, 47px 30px;
+  opacity: .8;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Pita cahaya aurora */
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: -30%;
+  right: auto;
+  bottom: auto;
+  width: 160%;
+  height: 60%;
+  border: 0;
+  border-radius: 45%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    #5bf4b650,
+    #6ad9ff55,
+    #c08aff55,
+    transparent
+  );
+  transform: rotate(-12deg);
+  filter: blur(30px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sun-disc {
+  background: radial-gradient(
+    circle, #9acfff20, #877cf025
+  );
+  border: 2px solid #8bcef9;
+  box-shadow:
+    0 0 35px #76bcff44,
+    inset 0 0 30px #b6a3f933;
+}
+
+.holo-orbit {
+  border-color: #8ee9e7;
+  box-shadow: 0 0 9px #75e3ff30;
+}
+
+.number-ball {
+  color: #e5fcff;
+  background: #1e3554;
+  border: 1px solid #7ae0f8;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #72c8ff44;
+}
+
+.ball-c {
+  color: #ffe4a2;
+  background: #3d354c;
+  border-color: #ffcf7a;
+}
+
+/* ===== MASKOT BIT ===== */
+
+.mascot {
+  filter: drop-shadow(0 7px 10px #53489944);
+}
+
+.hero-art .mascot {
+  filter: drop-shadow(0 0 22px #bba1ff66);
+}
+
+[data-bit-color="cyan"] .mascot rect[fill="#a58ada"],
+[data-bit-color="cyan"] .mascot rect.arm {
+  fill: #44b8cb;
+  stroke: none;
+}
+
+[data-bit-color="lime"] .mascot rect[fill="#a58ada"],
+[data-bit-color="lime"] .mascot rect.arm {
+  fill: #94b752;
+  stroke: none;
+}
+
+/* ===== TOMBOL UTAMA ===== */
+
+.btn,
+button {
+  min-height: 44px;
+  color: #ffffff;
+  background: linear-gradient(
+    135deg, #6550ad, #395eaa
+  );
+  border: 1px solid #8d88d5;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #292854;
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    background .18s ease;
+}
+
+.btn:hover,
+button:hover {
+  background: linear-gradient(
+    135deg, #7560bd, #4674b5
+  );
+  box-shadow:
+    0 4px 0 #292854,
+    0 0 18px #a38df844;
+  transform: translateY(-2px);
+}
+
+.btn:active,
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #292854;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tombol sekunder */
+
+.secondary {
+  color: #493c85;
+  background: #eeeaff;
+  border-color: #b9a9e2;
+  box-shadow: 0 3px 0 #c3b9e2;
+}
+
+.secondary:hover {
+  color: #372b6d;
+  background: #e2dcff;
+}
+
+.textlink {
+  color: inherit;
+  text-decoration-color: #8d9de7;
+}
+
+/* ===== CARD DAN PANEL BELAJAR ===== */
+
+.card,
+.stage,
+.choice {
+  color: #202a45;
+  background: #f5f6ff;
+  border: 1px solid #bac7e7;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #00000020;
+}
+
+.stage {
+  background-image: linear-gradient(
+    145deg, #ffffff, #eff1fc
+  );
+}
+
+.card h1,
+.card h2,
+.card h3,
+.stage h1,
+.stage h2,
+.stage h3 {
+  color: #283657;
+}
+
+.card p,
+.stage p,
+.choice span {
+  color: #45536f;
+}
+
+.choice {
+  background: #eff2ff;
+}
+
+.choice.selected {
+  color: #35296e;
+  background: #e7ddff;
+  border: 2px solid #8969d3;
+  box-shadow: 0 4px 0 #b8a5e6;
+}
+
+.choice:hover {
+  background: #e9e4fc;
+}
+
+/* ===== PANEL PENDAMPING BIT ===== */
+
+.guide {
+  color: #e8ecff;
+  background:
+    radial-gradient(ellipse at 50% 15%,
+      #61549765, transparent 70%),
+    linear-gradient(
+      160deg, #242e50, #19263e
+    );
+  border: 1px solid #808dc3;
+  border-top: 4px solid #87e5d9;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px #00000025;
+}
+
+.guide .bubble {
+  color: #23314a;
+  background: #f5f5ff;
+  border: 1px solid #c5c7ed;
+  border-radius: 14px;
+}
+
+.guide .bubble::before {
+  border-bottom-color: #f5f5ff;
+}
+
+.guide .pill {
+  color: #d3fff2;
+  background: #344e65;
+  border-color: #7097ac;
+}
+
+/* ===== PETA KEPULAUAN LANGIT ===== */
+
+.island-map {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 20% 10%,
+      #54e9bb44, transparent 40%),
+    radial-gradient(ellipse at 80% 20%,
+      #a985ed44, transparent 40%),
+    radial-gradient(circle,
+      #ffffffb0 1px, transparent 1.6px),
+    radial-gradient(circle,
+      #a8d8ff80 1px, transparent 1.8px),
+    linear-gradient(
+      155deg, #0b132b, #263757
+    );
+  background-size:
+    100% 100%, 100% 100%,
+    91px 103px, 147px 173px,
+    100% 100%;
+  border: 1px solid #718bbd;
+  border-radius: 24px;
+  box-shadow: inset 0 0 35px #748fce25;
+}
+
+.island-map::before {
+  border-color: #94e9e7;
+  box-shadow: none;
+  filter: drop-shadow(0 0 5px #62dbff);
+}
+
+.island-art {
+  filter:
+    drop-shadow(0 16px 12px #00000044)
+    drop-shadow(0 0 7px #9ec8ff33);
+}
+
+.island-info {
+  color: #25314c;
+  background: #f0f2fff5;
+  border: 1px solid #abbce6;
+  border-top: 4px solid #8f7bd7;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px #00000030;
+}
+
+.island-node:nth-of-type(2) .island-info {
+  border-top-color: #42bba5;
+}
+
+.island-node:nth-of-type(3) .island-info {
+  border-top-color: #64a2dd;
+}
+
+.island-info h2,
+.island-info h3 {
+  color: #303b62;
+}
+
+.island-info .pill {
+  color: #58448e;
+  background: #eee6ff;
+  border-color: #c8b8ee;
+}
+
+.map-caption {
+  color: #c4e9ff;
+  background: #162641d9;
+  border-radius: 6px;
+}
+
+.lock-note {
+  color: #52617e;
+}
+
+/* Awan menjadi kabut nebula */
+
+.sky-cloud {
+  background: #a3c9ff22;
+  filter: blur(14px);
+}
+
+.sky-cloud::before,
+.sky-cloud::after {
+  background: #b4a4f533;
+}
+
+/* ===== PANEL SIMULASI ===== */
+
+.mission-window {
+  background:
+    radial-gradient(circle,
+      #b8e5ff55 1px, transparent 1.7px),
+    linear-gradient(
+      135deg, #101b33, #253c60
+    );
+  background-size: 47px 53px, 100% 100%;
+  border: 2px solid #748dc5;
+  border-radius: 16px;
+}
+
+.mission-window > span {
+  color: #c2f8ee;
+}
+
+.mission-gateway {
+  background: #233e5e;
+  border-color: #889bca;
+}
+
+.activated .mission-gateway {
+  background: #8df9de;
+  border-color: #57c9cb;
+  box-shadow: 0 0 28px #75f4db;
+}
+
+.activated .mission-bridge {
+  background: #83f0dc;
+  box-shadow: 0 0 15px #83f0dc;
+}
+
+/* ===== SAKELAR BIT ===== */
+
+.bit {
+  color: #43577e;
+  background: #e7edf9;
+  border-color: #aebcda;
+  box-shadow: 0 5px 0 #b4c0dd;
+  border-radius: 12px;
+}
+
+.bit[aria-pressed="true"] {
+  color: #164f48;
+  background: #c0f7e5;
+  border-color: #55bda9;
+  box-shadow:
+    0 5px 0 #64ae9d,
+    0 0 16px #80eacb55;
+}
+
+.bit[aria-pressed="true"]::after {
+  background: #359e88;
+}
+
+.equation {
+  color: #d8faff;
+  background: #253d5a;
+  border-radius: 12px;
+}
+
+.meter span {
+  background: linear-gradient(
+    90deg, #8c75d7, #64bde8, #70dfbc
+  );
+}
+
+/* ===== FORM DAN UMPAN BALIK ===== */
+
+input[type="text"],
+textarea,
+select {
+  color: #24314c;
+  background: #ffffff;
+  border: 1px solid #a5b4d7;
+  border-radius: 10px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #7859bd;
+}
+
+.notice {
+  color: #70531e;
+  background: #fff3d5;
+  border: 1px solid #ead19b;
+  border-radius: 12px;
+}
+
+.pill {
+  color: #4d4082;
+  background: #eae5ff;
+  border-color: #cabde9;
+}
+
+.student-tag {
+  color: #b7f5df;
+}
+
+/* ===== AUDIO DAN BUKU INTERAKTIF ===== */
+
+.chapter-index button {
+  color: #e9edff;
+  background: #293b5c;
+  border-color: #677fad;
+}
+
+.chapter-index [aria-current] {
+  color: #ffffff;
+  background: #6754ad;
+  border-color: #b69afa;
+}
+
+.chapter-page details,
+.narration-panel {
+  color: #293c59;
+  background: #e8f3fb;
+  border-color: #a6bfd9;
+}
+
+.adaptive-panel {
+  color: #3e3068;
+  background: #eee7ff;
+  border-color: #b2a0de;
+}
+
+/* ===== HADIAH, BINTANG DAN REKAP ===== */
+
+.reward-hud {
+  color: #f8e7b6;
+  background: #23304c;
+  border-color: #a39465;
+  border-radius: 14px;
+}
+
+.reward-hud a {
+  color: #ffe1a0;
+}
+
+.wallet {
+  color: #725522;
+  background: #fff4d8;
+  border-color: #d8bc77;
+}
+
+.badge {
+  color: #465373;
+  background: #e8ebfa;
+  border-color: #aab5d7;
+}
+
+.badge.earned {
+  color: #725522;
+  background: #fff1c4;
+  border-color: #d8b66b;
+}
+
+.report {
+  color: #23324f;
+  background: #f7f7ff;
+  border-color: #a18bd9;
+  border-top: 5px solid #9479d5;
+}
+
+.journey-summary div {
+  background: #eee8ff;
+  border-color: #c0afe7;
+}
+
+.journey-module {
+  background: #ffffff;
+  border-color: #c4cde4;
+}
+
+.journey-ending {
+  color: #edf7ff;
+  background:
+    radial-gradient(circle at 80% 15%,
+      #9e80ed44, transparent 45%),
+    linear-gradient(135deg, #17223e, #314365);
+  border-color: #9d88df;
+}
+
+.journey-ending h2,
+.journey-ending p {
+  color: #edf7ff;
+}
+
+.memory-card.revealed {
+  color: #70531e;
+  background: #fff3ce;
+}
+
+.memory-card.matched {
+  color: #205c4b;
+  background: #dcf6ed;
+}
+
+/* ===== WARNA TEKS DAN AKSESIBILITAS ===== */
+
+.card .muted,
+.stage .muted {
+  color: #52627c;
+}
+
+main > .muted {
+  color: #b9c7e5;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #21b5a0;
+  outline-offset: 4px;
+}
+
+/* ===== RESPONSIF HP ===== */
+
+@media (max-width: 760px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .hero-art,
+  .island-map {
+    border-radius: 18px;
+  }
+
+  .card,
+  .stage,
+  .guide {
+    border-radius: 16px;
+  }
+}
+
+/* ===== MODE AKSESIBILITAS ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== CETAK REKAP GURU ===== */
+
+@media print {
+  body,
+  main,
+  .card,
+  .report,
+  .journey-ending,
+  .journey-module,
+  .journey-summary div {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+  }
+
+  .report *,
+  .journey-report * {
+    color: #111111 !important;
+  }
+}
