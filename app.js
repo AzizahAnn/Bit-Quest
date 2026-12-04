@@ -618,6 +618,15 @@ if (page !== "index" && page !== "profil" && page !== "ekspedisi" && page !== "p
   tag.textContent = (student.name ?  "Siswa " + student.name : "Profil utama") + " · Modul " + moduleId + " · " + config.title;
   app.prepend(tag);
 }
+// Panduan penggunaan tersedia di semua halaman.
+const guideNav = document.querySelector('nav[aria-label="Navigasi utama"]');
+if (guideNav && !guideNav.querySelector('a[href="panduan.html"]')) {
+  const guideLink = document.createElement("a");
+  guideLink.href = "panduan.html";
+  guideLink.textContent = "Panduan";
+  guideNav.appendChild(guideLink);
+  guideNav.style.flexWrap = "wrap";
+}
 document.querySelectorAll("nav a").forEach(link => {
   if (link.getAttribute("href") === page + ".html") link.setAttribute("aria-current", "page");
 });
