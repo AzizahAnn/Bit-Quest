@@ -9,7 +9,7 @@ async function prepareOffline() {
   try {
     const registration = await navigator.serviceWorker.register("./sw.js");
     await navigator.serviceWorker.ready;
-    const cache = await caches.open("bit-quest-adventure-v22");
+    const cache = await caches.open("bit-quest-adventure-v23");
     const ready = (await cache.match("./audio/3-12.mp3")) && (await cache.match("./panduan.html")) && !registration.waiting && !registration.installing;
     offlineStatus.textContent = ready ? "✓ Siap digunakan luring di perangkat ini" : "Menyiapkan berkas luring… Jika pembaruan belum aktif, tutup semua tab Bit-Quest dan buka kembali saat online.";
   } catch {

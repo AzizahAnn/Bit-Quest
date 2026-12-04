@@ -618,16 +618,39 @@ if (page !== "index" && page !== "profil" && page !== "ekspedisi" && page !== "p
   tag.textContent = (student.name ?  "Siswa " + student.name : "Profil utama") + " · Modul " + moduleId + " · " + config.title;
   app.prepend(tag);
 }
-// Panduan penggunaan tersedia di semua halaman.
+// Bantuan tersedia tanpa memenuhi navigasi utama.
 const guideNav = document.querySelector('nav[aria-label="Navigasi utama"]');
-if (guideNav && !guideNav.querySelector('a[href="panduan.html"]')) {
-  const guideLink = document.createElement("a");
-  guideLink.href = "panduan.html";
-  guideLink.textContent = "Panduan";
-  guideNav.appendChild(guideLink);
-  guideNav.style.flexWrap = "wrap";
-}
+if (guideNav) guideNav.querySelectorAll('a[href="panduan.html"]').forEach(a => a.remove());
 document.querySelectorAll("nav a").forEach(link => {
   if (link.getAttribute("href") === page + ".html") link.setAttribute("aria-current", "page");
 });
 window.addEventListener("pagehide", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); });
+
+// Bantuan melayang dan pengenalan opsional; tidak mengubah data progres.
+(function setupFloatingHelp() {
+  const root = document.createElement("aside");
+  root.className = "bit-help";
+  root.setAttribute("aria-label", "Bantuan Bit-Quest");
+  root.innerHTML = `<div class="bit-help-panel" id="bit-help-panel" hidden>
+    <div class="bit-help-heading"><strong>Butuh bantuan?</strong><button type="button" class="bit-help-close" aria-label="Tutup bantuan">×</button></div>
+    <p>Bit siap menemanimu!</p>
+    <a href="panduan.html#siswa">Panduan siswa</a>
+    <a href="panduan.html#guru">Panduan guru</a>
+    <a href="panduan.html#luring">Belajar tanpa internet</a>
+    <a href="panduan.html#kendala">Solusi kendala</a>
+  </div><div class="bit-help-intro" hidden><strong>Baru di Bit-Quest?</strong><p>Kenali cara belajar bersama Bit.</p><a href="panduan.html">Baca panduan</a><button type="button" class="bit-help-skip">Nanti saja</button></div>
+  <button type="button" class="bit-help-toggle" aria-label="Butuh bantuan?" aria-expanded="false" aria-controls="bit-help-panel" title="Butuh bantuan?">?</button>`;
+  document.body.appendChild(root);
+  document.body.classList.add("has-bit-help");
+  const toggle = root.querySelector(".bit-help-toggle"), panel = root.querySelector(".bit-help-panel"), intro = root.querySelector(".bit-help-intro");
+  const seenKey = "bit-quest-panduan-intro-v1";
+  const dismissIntro = () => { intro.hidden = true; try { localStorage.setItem(seenKey,"1"); } catch {} };
+  const setOpen = (open, focus = false) => { panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); if (open) { dismissIntro(); if (focus) panel.querySelector("a").focus(); } };
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  root.querySelector(".bit-help-close").addEventListener("click", () => { setOpen(false); toggle.focus(); });
+  root.querySelector(".bit-help-skip").addEventListener("click", () => { dismissIntro(); toggle.focus(); });
+  intro.querySelector("a").addEventListener("click", dismissIntro);
+  document.addEventListener("keydown", event => { if(event.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); } });
+  document.addEventListener("click", event => { if (!root.contains(event.target) && !panel.hidden) setOpen(false); });
+  if (page === "index") { try { intro.hidden = localStorage.getItem(seenKey) === "1"; } catch { intro.hidden = true; } }
+})();

@@ -1973,3 +1973,18 @@ header nav a.active:hover {
   color: #14283f !important;
   background: #c4faec !important;
 }
+
+/* Aurora — bantuan melayang */
+.has-bit-help { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+.bit-help { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-width: calc(100vw - 32px); }
+.bit-help [hidden] { display: none !important; }
+.bit-help .bit-help-toggle { width: 52px; height: 52px; min-height: 52px; padding: 0; border: 2px solid #d6fff4; border-radius: 50%; background: #a5f3df; color: #14283f; font-size: 1.65rem; font-weight: 800; line-height: 1; box-shadow: 0 5px 18px #09152666; display: grid; place-items: center; }
+.bit-help-panel, .bit-help-intro { width: min(310px, calc(100vw - 32px)); max-height: min(65vh, 420px); overflow-y: auto; padding: 14px; border-radius: 16px; border: 1px solid #77cabb; background: #182941; color: #edf2ff; box-shadow: 0 8px 30px #09152688; }
+.bit-help-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bit-help p { margin: 6px 0 10px; color: #dce5f8; font-size: .9rem; }
+.bit-help-panel a, .bit-help-intro a, .bit-help .bit-help-skip { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 9px; margin-top: 6px; background: #263b57; color: #edf2ff; text-decoration: none; font-weight: 600; border: 1px solid #52758a; }
+.bit-help-panel a:hover, .bit-help-intro a:hover { background: #a5f3df; color: #14283f; }
+.bit-help .bit-help-close { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border-radius: 10px; background: #263b57; color: #edf2ff; font-size: 1.4rem; }
+.bit-help .bit-help-skip { width: 100%; justify-content: center; }
+@media(max-width: 480px) { .bit-help { right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); } .bit-help .bit-help-toggle { width: 48px; height: 48px; min-height: 48px; } }
+@media print { .bit-help { display: none !important; } .has-bit-help { padding-bottom: 0; } }
