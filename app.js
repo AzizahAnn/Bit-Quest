@@ -404,7 +404,7 @@ function renderProfile() {
   app.innerHTML = heading("Profil siswa & studio Bit", "Bit yang cocok denganmu", "Isi nama agar Bit bisa menyapamu. Setiap profil punya rekapnya sendiri di perangkat ini.") +
     '<div class="studio"><aside class="guide">' + mascot() + '<p id="preview-name">Halo, ' + escapeText(student.name || "teman baru") + '!</p></aside><section class="stage">' +
     '<form id="profile-form"><label for="student-name">Nama siswa / nama panggilan</label><input id="student-name" type="text" required maxlength="40" autocomplete="given-name">' +
-    '<fieldset><legend>Warna Bit</legend>' + [["violet","Putih gading"],["cyan","Cyan"],["lime","Hijau"]].map(([id,title]) => '<label><input type="radio" name="color" value="' + id + '"' + (student.color === id ? " checked" : "") + '>' + title + '</label>').join("") + '</fieldset>' +
+    '<fieldset><legend>Warna Bit</legend>' + [["violet","Ungu"],["cyan","Cyan"],["lime","Hijau"]].map(([id,title]) => '<label><input type="radio" name="color" value="' + id + '"' + (student.color === id ? " checked" : "") + '>' + title + '</label>').join("") + '</fieldset>' +
     '<fieldset><legend>Aksesori</legend>' + [["none","Antena"],["glasses","Kacamata"],["crown","Mahkota"]].map(([id,title]) => '<label><input type="radio" name="accessory" value="' + id + '"' + (student.accessory === id ? " checked" : "") + '>' + title + '</label>').join("") + '</fieldset>' +
     '<div class="actions"><button type="submit">Simpan profil →</button><button class="secondary" type="button" id="new-student">Buat profil siswa lain</button></div><p id="profile-status" class="notice" role="status"></p></form>' +
     '<h2 class="section-title">Ganti siswa</h2><div id="student-list" class="actions">' +
