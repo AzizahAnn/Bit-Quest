@@ -9,16 +9,18 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
   <script src="rewards.js" defer></script>
+  <script src="audio.js" defer></script>
   <script src="app.js" defer></script>
   <script src="offline.js" defer></script>
 </head>
 <body data-page="skor">
+  <a class="skip-link" href="#app">Lewati ke isi utama</a>
   <header><div class="nav">
     <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">B</span>Bit-Quest</a>
     <nav aria-label="Navigasi utama"><a href="peta.html">Peta misi</a><a href="pilihan.html">Cara belajar</a><a href="rekap.html">Rekap</a><a href="profil.html">Profil</a></nav>
     <span id="offline-status" class="offline" role="status">Menyiapkan akses luring…</span>
   </div></header>
-  <main id="app"></main>
+  <main id="app" tabindex="-1"></main>
   <noscript>Aktifkan JavaScript untuk memainkan Bit-Quest.</noscript>
   <footer class="footer">Bit-Quest · Ekspedisi Kepulauan Langit · Berkembang bersama Bit.</footer>
   <div id="toast" class="toast" role="status" hidden></div>

@@ -24,6 +24,7 @@ function renderChapterTwo() {
   function draw(){
     state.part=part;save(key,state);
     app.innerHTML=heading('Modul 2 · Buku petualangan','Rahasia Dua Terminal','Bab A: Oktal · Bab B: Heksadesimal · dari nilai posisi ke pemecahan masalah')+'<div class="chapter-layout"><nav class="chapter-index" aria-label="Daftar bagian Modul 2">'+names.map((n,i)=>'<button class="secondary" type="button" data-chapter-two="'+i+'" '+(i===part?'aria-current="step"':'')+'>'+(i+1)+'. '+n+'</button>').join('')+'</nav><div>'+guide(part<8?'Kita jelajahi terminal oktal terlebih dahulu. Perhatikan digit dan bobotnya.':'Sekarang jelajahi heksadesimal. A–F masing-masing mewakili satu digit.')+'<section class="stage chapter-page" aria-labelledby="chapter-title-two"><p class="pill">Bagian '+(part+1)+' dari 16</p><h2 id="chapter-title-two" tabindex="-1">'+names[part]+'</h2>'+pages[part]+'<div class="actions chapter-navigation"><button id="two-back" class="secondary" '+(part===0?'disabled':'')+'>← Sebelumnya</button><button id="two-next" '+(part===15?'disabled':'')+'>Lanjut →</button></div></section></div></div>';
+    mountNarration(2, part);
     const el=id=>document.getElementById(id),on=(id,fn)=>{if(el(id))el(id).addEventListener('click',fn);};
     const go=i=>{if('speechSynthesis' in window)speechSynthesis.cancel();part=i;draw();el('chapter-title-two').focus();};
     document.querySelectorAll('[data-chapter-two]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.chapterTwo))));on('two-back',()=>go(part-1));on('two-next',()=>go(part+1));

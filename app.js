@@ -67,6 +67,7 @@ function say(message, mood = "normal") {
   if (node) node.dataset.mood = mood;
 }
 function celebrate() {
+  playBitEffect("reward");
   const area = document.createElement("div");
   area.className = "confetti";
   area.setAttribute("aria-hidden", "true");
@@ -237,10 +238,12 @@ function renderFormative() {
     event.preventDefault(); if (finished) return;
     const question = formativeQuestions[q];
     if (answerMatches(document.querySelector("#answer").value.trim(), question.answer)) {
+      playBitEffect("correct");
       correct++; if (wrong === 0) independent++;
       say("Tepat! " + question.explain, "happy");
       finishQuestion("Benar! " + question.explain);
     } else {
+      playBitEffect("wrong");
       wrong++;
       const message = wrong >= 3 ? question.explain : question.hints[wrong - 1];
       say(message, "think");
@@ -553,7 +556,7 @@ function renderLevelGame() {
     const initial=(target-1).toString(2).padStart(config.bits,"0").split("").map(Number);
     const changed=selected.filter((b,i)=>b!==initial[i]).length;
     if(value!==target||(index===2&&changed!==1)){
-      wrong++;say("Belum tepat. Nilai panelmu "+value+". Coba bandingkan dengan target.","think");
+      playBitEffect("wrong");wrong++;say("Belum tepat. Nilai panelmu "+value+". Coba bandingkan dengan target.","think");
       document.querySelector("#level-message").textContent=moduleId==="1"?"Selisih energi: "+Math.abs(target-value)+".":"Target setara "+target+" desimal. Nilaimu "+value+".";
       return;
     }

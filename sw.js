@@ -1,9 +1,10 @@
 "use strict";
-const CACHE_NAME = "bit-quest-adventure-v9";
+const CACHE_NAME = "bit-quest-adventure-v10";
 const FILES = [
-  "./", "./rewards.js", "./lesson1.js", "./lesson2.js", "./lesson3.js", "./bonus.html", "./hadiah.html", "./skor.html", "./profil.html", "./index.html", "./pilihan.html", "./cek-awal.html", "./materi.html",
+  "./", "./audio.js", "./audio/transkrip.json", "./rewards.js", "./lesson1.js", "./lesson2.js", "./lesson3.js", "./bonus.html", "./hadiah.html", "./skor.html", "./profil.html", "./index.html", "./pilihan.html", "./cek-awal.html", "./materi.html",
   "./peta.html", "./simulasi.html", "./misi.html", "./sumatif.html", "./rekap.html",
   "./style.css", "./app.js", "./offline.js", "./manifest.webmanifest",
+  ...Array.from({length:3},(_,m)=>Array.from({length:[12,16,12][m]},(_,i)=>"./audio/"+(m+1)+"-"+String(i+1).padStart(2,"0")+".mp3")).flat(),
   "./icon.svg", "./icon-192.png", "./icon-512.png"
 ];
 
@@ -24,6 +25,16 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(event.request, { ignoreSearch: true });
-    return cached || fetch(event.request);
+    if (!cached) return fetch(event.request);
+    const range = event.request.headers.get("Range");
+    if (!range || !new URL(event.request.url).pathname.endsWith(".mp3")) return cached;
+    const bytes = await cached.arrayBuffer(), size = bytes.byteLength;
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    let start = match && match[1] ? Number(match[1]) : 0;
+    let end = match && match[2] ? Number(match[2]) : size-1;
+    if (match && !match[1] && match[2]) { start=Math.max(0,size-end); end=size-1; }
+    end=Math.min(end,size-1);
+    if (!match || (!match[1] && !match[2]) || start>=size || start>end) return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
+    return new Response(bytes.slice(start,end+1),{status:206,headers:{"Content-Type":"audio/mpeg","Accept-Ranges":"bytes","Content-Range":`bytes ${start}-${end}/${size}`,"Content-Length":String(end-start+1)}});
   })());
 });

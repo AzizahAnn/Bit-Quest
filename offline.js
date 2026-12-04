@@ -9,8 +9,8 @@ async function prepareOffline() {
   try {
     await navigator.serviceWorker.register("./sw.js");
     await navigator.serviceWorker.ready;
-    const cache = await caches.open("bit-quest-adventure-v9");
-    const ready = await cache.match("./rekap.html");
+    const cache = await caches.open("bit-quest-adventure-v10");
+    const ready = await cache.match("./audio/3-12.mp3");
     offlineStatus.textContent = ready ? "✓ Siap digunakan luring di perangkat ini" : "Menyiapkan berkas luring…";
   } catch {
     offlineStatus.textContent = "Persiapan luring belum selesai. Coba muat ulang saat online.";
