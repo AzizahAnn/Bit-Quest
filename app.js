@@ -577,13 +577,15 @@ function reportCard(formal, final, total) {
     '<div class="report-stats"><p><strong>Permainan</strong><span>'+total+'/9 bintang</span></p><p><strong>Formatif</strong><span>'+
     (validResult(formal,5)?formal.bintang+'/3 bintang · '+formal.benar+'/5 benar':"Belum selesai")+'</span></p><p><strong>Sumatif</strong><span>'+
     (validResult(final,8)?(final.benar/8*100).toLocaleString("id-ID")+'/100 · '+(final.benar>=6?"Tuntas":"Belum tuntas"):"Belum selesai")+'</span></p></div>'+
-    '<p>Bit berkata: “Terima kasih sudah mencoba dan belajar bersamaku!”</p><p class="muted">Rekap lokal siswa · Hasil percobaan dan latihan pada perangkat ini.</p><div class="actions"><button id="report-view" class="secondary">Tampilkan kartu untuk screenshot</button><a class="textlink" href="profil.html">Atur nama & Bit</a></div></section>';
+    '<p><strong>Poin petualangan: '+adventureStats(student.id).score+'</strong> · Koin tersedia: '+coinBalance()+'</p><p>Bit berkata: “Terima kasih sudah mencoba dan belajar bersamaku!”</p><p class="muted">Rekap lokal siswa · Hasil percobaan dan latihan pada perangkat ini.</p><div class="actions"><button id="report-view" class="secondary">Tampilkan kartu untuk screenshot</button><a class="textlink" href="profil.html">Atur nama & Bit</a></div></section>';
 }
 
-const routes = { index: renderNewHome, profil: renderProfile, pilihan: renderChoices, "cek-awal": renderPretest, materi: renderModuleMaterial, peta: renderNewMap, simulasi: renderLevelGame, misi: renderFormative, sumatif: renderFinal, rekap: renderRecap };
+const routes = { bonus: renderBonus, hadiah: renderRewards, skor: renderScoreboard, index: renderNewHome, profil: renderProfile, pilihan: renderChoices, "cek-awal": renderPretest, materi: renderModuleMaterial, peta: renderNewMap, simulasi: renderLevelGame, misi: renderFormative, sumatif: renderFinal, rekap: renderRecap };
 document.documentElement.dataset.bitColor = student.color;
 document.documentElement.dataset.accessory = student.accessory;
 (routes[page] || renderNewHome)();
+applyRewards();
+rewardHud();
 document.addEventListener("click", event => {
   const link = event.target.closest("a[href]");
   if (!link || !link.getAttribute("href").includes(".html")) return;
