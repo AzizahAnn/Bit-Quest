@@ -56,7 +56,7 @@ function toast(message) {
   toast.timer = setTimeout(() => { node.hidden = true; }, 5000);
 }
 function mascot() {
-  return '<svg class="mascot" viewBox="0 0 140 150" role="img" aria-label="Bit, robot kotak berantena emas"><ellipse cx="70" cy="139" rx="43" ry="8" fill="#d8c5ef"/><path d="M70 18V30" stroke="#6545bc" stroke-width="5"/><circle cx="70" cy="13" r="7" fill="#ffcb68"/><rect x="25" y="35" width="90" height="93" rx="17" fill="#cfb5ff" stroke="#6545bc" stroke-width="3"/><rect x="33" y="43" width="74" height="75" rx="12" fill="#fffdf9"/><rect x="14" y="66" width="13" height="33" rx="6" fill="#a58ada"/><path class="arm" d="M115 86L130 70" stroke="#a58ada" stroke-width="11" stroke-linecap="round"/><ellipse class="eye" cx="51" cy="78" rx="6" ry="9" fill="#332751"/><ellipse class="eye" cx="89" cy="78" rx="6" ry="9" fill="#332751"/><circle cx="43" cy="94" r="7" fill="#f5bfc9"/><circle cx="97" cy="94" r="7" fill="#f5bfc9"/><path class="mouth-normal" d="M52 95Q70 113 88 95" fill="none" stroke="#332751" stroke-width="5" stroke-linecap="round"/><path class="mouth-think" d="M61 103H80" stroke="#332751" stroke-width="5" stroke-linecap="round"/><path class="mouth-happy" d="M50 94Q70 125 90 94Z" fill="#332751"/><g class="bit-glasses"><rect x="38" y="66" width="26" height="23" rx="7" fill="none" stroke="#0c2634" stroke-width="4"/><rect x="76" y="66" width="26" height="23" rx="7" fill="none" stroke="#0c2634" stroke-width="4"/><path d="M64 74H76" stroke="#0c2634" stroke-width="4"/></g><g class="bit-crown"><path d="m38 42-3-25 22 11 13-19 13 19 22-11-3 25Z" fill="#ffd86b" stroke="#a56a10" stroke-width="2"/></g><path d="M43 128L40 135M97 128L100 135" stroke="#6545bc" stroke-width="7" stroke-linecap="round"/></svg>';
+  return '<svg class="mascot" viewBox="0 0 140 150" role="img" aria-label="Bit, robot kotak berantena emas"><ellipse cx="70" cy="139" rx="43" ry="8" fill="#d8c5ef"/><path d="M70 18V30" stroke="#6545bc" stroke-width="5"/><circle cx="70" cy="13" r="7" fill="#ffcb68"/><rect x="25" y="35" width="90" height="93" rx="17" fill="#cfb5ff" stroke="#6545bc" stroke-width="3"/><rect x="33" y="43" width="74" height="75" rx="12" fill="#fffdf9"/><rect class="arm" x="14" y="66" width="13" height="33" rx="6" fill="var(--bit-arm-color, #a58ada)" stroke="none" style="stroke:none"/><path class="arm" d="M115 86L130 70" stroke="#a58ada" stroke-width="11" stroke-linecap="round"/><ellipse class="eye" cx="51" cy="78" rx="6" ry="9" fill="#332751"/><ellipse class="eye" cx="89" cy="78" rx="6" ry="9" fill="#332751"/><circle cx="43" cy="94" r="7" fill="#f5bfc9"/><circle cx="97" cy="94" r="7" fill="#f5bfc9"/><path class="mouth-normal" d="M52 95Q70 113 88 95" fill="none" stroke="#332751" stroke-width="5" stroke-linecap="round"/><path class="mouth-think" d="M61 103H80" stroke="#332751" stroke-width="5" stroke-linecap="round"/><path class="mouth-happy" d="M50 94Q70 125 90 94Z" fill="#332751"/><g class="bit-glasses"><rect x="38" y="66" width="26" height="23" rx="7" fill="none" stroke="#0c2634" stroke-width="4"/><rect x="76" y="66" width="26" height="23" rx="7" fill="none" stroke="#0c2634" stroke-width="4"/><path d="M64 74H76" stroke="#0c2634" stroke-width="4"/></g><g class="bit-crown"><path d="m38 42-3-25 22 11 13-19 13 19 22-11-3 25Z" fill="#ffd86b" stroke="#a56a10" stroke-width="2"/></g><path d="M43 128L40 135M97 128L100 135" stroke="#6545bc" stroke-width="7" stroke-linecap="round"/></svg>';
 }
 function guide(message) {
   return '<aside class="guide" data-mood="normal">' + mascot() + '<div class="bubble" id="bit-message" role="status">' + (student.name ? 'Hai, ' + escapeText(student.name) + '! ' : '') + message + '</div><span class="pill">' + levelNames[level] + '</span></aside>';
@@ -582,6 +582,22 @@ function reportCard(formal, final, total) {
 
 const routes = { perjalanan: renderJourney, lkpd: renderWorksheet, ekspedisi: renderExpedition, bonus: renderBonus, hadiah: renderRewards, skor: renderScoreboard, index: renderNewHome, profil: renderProfile, pilihan: renderChoices, "cek-awal": renderPretest, materi: renderModuleMaterial, peta: renderNewMap, simulasi: renderLevelGame, misi: renderFormative, sumatif: renderFinal, rekap: renderRecap };
 document.documentElement.dataset.bitColor = student.color;
+
+const bitColorStyle = document.createElement("style");
+bitColorStyle.textContent = `
+  [data-bit-color="violet"] {
+    --bit-arm-color: #a58ada;
+  }
+
+  [data-bit-color="cyan"] {
+    --bit-arm-color: #44b8cb;
+  }
+
+  [data-bit-color="lime"] {
+    --bit-arm-color: #94b752;
+  }
+`;
+document.head.appendChild(bitColorStyle);
 document.documentElement.dataset.accessory = student.accessory;
 (routes[page] || renderNewHome)();
 if (["index","peta","rekap"].includes(page)) app.insertAdjacentHTML("beforeend",questLinks());
