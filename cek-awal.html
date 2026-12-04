@@ -1,55 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cek awal | Bit-Quest</title>
+  <meta name="theme-color" content="#215a76">
+  <title>Cek Awal | Bit-Quest</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <script src="jalur.js" defer></script>
-  <script src="cek-awal.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="offline.js" defer></script>
 </head>
-<body>
-  <header class="nav">
-    <a class="merek" href="index.html"><span class="logo" aria-hidden="true">B</span> Bit-Quest</a>
-    <nav aria-label="Navigasi utama">
-      <a href="materi.html">Materi</a>
-      <a href="rekap.html">Rekap</a>
-    </nav>
-  </header>
-  <main>
-    <section class="panel materi">
-      <h1>Cek kemampuan awal</h1>
-      <p>Jawab tiga soal untuk menemukan pendampingmu. Hasilnya dipakai untuk memilih latihan awal dan tidak masuk nilai akhir.</p>
-      <form id="cek-awal">
-        <fieldset>
-          <legend>1. Berapa bobot bit paling kanan?</legend>
-          <label><input type="radio" name="q1" value="8" required> 8</label>
-          <label><input type="radio" name="q1" value="1"> 1</label>
-          <label><input type="radio" name="q1" value="4"> 4</label>
-        </fieldset>
-        <fieldset>
-          <legend>2. Berapa nilai desimal dari 0110?</legend>
-          <label><input type="radio" name="q2" value="6" required> 6</label>
-          <label><input type="radio" name="q2" value="4"> 4</label>
-          <label><input type="radio" name="q2" value="8"> 8</label>
-        </fieldset>
-        <fieldset>
-          <legend>3. Mana kode biner 4 digit untuk angka 11?</legend>
-          <label><input type="radio" name="q3" value="1101" required> 1101</label>
-          <label><input type="radio" name="q3" value="1011"> 1011</label>
-          <label><input type="radio" name="q3" value="0111"> 0111</label>
-        </fieldset>
-        <button type="submit">Temukan pendamping</button>
-      </form>
-      <div id="hasil-awal" hidden>
-        <h2 id="judul-hasil" tabindex="-1">Pendampingmu</h2>
-        <div data-pendamping></div>
-        <div class="aksi">
-          <a class="tombol-materi" href="materi.html">Mulai jalurku</a>
-          <button type="button" id="ulang-awal">Ulangi cek awal</button>
-        </div>
-      </div>
-    </section>
-  </main>
+<body data-page="cek-awal">
+  <header><div class="nav">
+    <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">B</span>Bit-Quest</a>
+    <nav aria-label="Navigasi utama"><a href="peta.html">Peta misi</a><a href="pilihan.html">Cara belajar</a><a href="rekap.html">Rekap</a><a href="profil.html">Profil</a></nav>
+    <span id="offline-status" class="offline" role="status">Menyiapkan akses luring…</span>
+  </div></header>
+  <main id="app"></main>
+  <noscript>Aktifkan JavaScript untuk memainkan Bit-Quest.</noscript>
+  <footer class="footer">Bit-Quest · Ekspedisi Kepulauan Langit · Berkembang bersama Bit.</footer>
+  <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

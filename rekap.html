@@ -1,39 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rekap Modul 1 | Bit-Quest</title>
+  <meta name="theme-color" content="#215a76">
+  <title>Rekap | Bit-Quest</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <script src="penyimpanan.js" defer></script>
-  <script src="rekap.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="offline.js" defer></script>
 </head>
-<body>
-  <header class="nav">
-    <a class="merek" href="index.html"><span class="logo" aria-hidden="true">B</span> Bit-Quest</a>
-    <nav aria-label="Navigasi utama">
-      <a href="materi.html">Materi</a>
-      <a href="rekap.html" aria-current="page">Rekap</a>
-    </nav>
-  </header>
-  <main>
-    <section class="panel materi">
-      <h1>Rekap Modul 1</h1>
-      <h2>Latihan formatif</h2>
-      <p id="bintang" class="bintang" aria-hidden="true">☆☆☆</p>
-      <p id="rekap-terbaik" role="status">Belum ada misi yang diselesaikan.</p>
-      <div class="aksi">
-        <a id="ulang-rekap" class="tombol-materi" href="misi.html" hidden>Ulangi misi</a>
-        <a id="mulai-belajar" class="tombol-materi" href="materi.html">Mulai belajar</a>
-        <a class="tautan" href="index.html">Kembali ke beranda</a>
-      </div>
-      <div class="latihan-jalur">
-        <h2>Penilaian sumatif Modul 1</h2>
-        <p id="rekap-sumatif">Belum ada nilai akhir.</p>
-        <a id="buka-sumatif" class="tombol-materi" href="sumatif.html" hidden>Buka penilaian akhir</a>
-        <p id="info-sumatif">Selesaikan misi formatif untuk membuka penilaian akhir.</p>
-      </div>
-    </section>
-  </main>
+<body data-page="rekap">
+  <header><div class="nav">
+    <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">B</span>Bit-Quest</a>
+    <nav aria-label="Navigasi utama"><a href="peta.html">Peta misi</a><a href="pilihan.html">Cara belajar</a><a href="rekap.html">Rekap</a><a href="profil.html">Profil</a></nav>
+    <span id="offline-status" class="offline" role="status">Menyiapkan akses luring…</span>
+  </div></header>
+  <main id="app"></main>
+  <noscript>Aktifkan JavaScript untuk memainkan Bit-Quest.</noscript>
+  <footer class="footer">Bit-Quest · Ekspedisi Kepulauan Langit · Berkembang bersama Bit.</footer>
+  <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

@@ -1,60 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#215a76">
   <title>Beranda | Bit-Quest</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <script src="penyimpanan.js" defer></script>
-  <script src="beranda.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="offline.js" defer></script>
 </head>
-<body>
-  <header class="nav">
-    <a class="merek" href="index.html"><span class="logo" aria-hidden="true">B</span> Bit-Quest</a>
-    <nav aria-label="Navigasi utama">
-      <a href="materi.html">Materi</a>
-      <a href="rekap.html">Rekap</a>
-    </nav>
-  </header>
-  <main>
-    <section class="hero">
-      <div>
-        <p class="merek">Modul 1 · Biner dan desimal</p>
-        <h1>Nyalakan panel kode</h1>
-        <p class="intro">Coba empat sakelar, cari tahu arti kode biner, lalu kumpulkan bintang dalam misi lima soal.</p>
-        <div class="aksi">
-          <a class="tombol-materi" href="cek-awal.html">Mulai belajar</a>
-          <a class="tautan" href="rekap.html">Lihat rekap</a>
-        </div>
-      </div>
-      <div class="panel demo" aria-label="Contoh panel kode 1101 dengan nilai 13">
-        <p class="merek">Contoh panel kode</p>
-        <div class="sakelar" aria-hidden="true">
-          <div class="bit"><span class="digit digit-aktif">1</span>8</div>
-          <div class="bit"><span class="digit digit-aktif">1</span>4</div>
-          <div class="bit"><span class="digit">0</span>2</div>
-          <div class="bit"><span class="digit digit-aktif">1</span>1</div>
-        </div>
-        <p class="kode">1101 → 8 + 4 + 1 = 13</p>
-      </div>
-    </section>
-
-    <section class="alur-penilaian" aria-labelledby="judul-penilaian">
-      <h2 id="judul-penilaian">Penilaian Modul 1</h2>
-      <div class="kartu-penilaian">
-        <article class="panel formatif">
-          <h3>⭐ Latihan formatif</h3>
-          <p>5 soal dengan petunjuk. Ulangi misi untuk meningkatkan bintang terbaikmu.</p>
-          <a id="buka-formatif" class="tombol-materi" href="cek-awal.html">Mulai alur belajar</a>
-        </article>
-        <article class="panel sumatif">
-          <h3>📝 Penilaian sumatif</h3>
-          <p>8 soal mandiri. Nilai tuntas mulai dari 75.</p>
-          <p id="status-sumatif" class="status-penilaian">🔒 Selesaikan latihan formatif untuk membuka penilaian ini.</p>
-          <a id="mulai-sumatif" class="tombol-materi" href="sumatif.html" hidden>Mulai penilaian akhir</a>
-        </article>
-      </div>
-    </section>
-  </main>
+<body data-page="index">
+  <header><div class="nav">
+    <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">B</span>Bit-Quest</a>
+    <nav aria-label="Navigasi utama"><a href="peta.html">Peta misi</a><a href="pilihan.html">Cara belajar</a><a href="rekap.html">Rekap</a><a href="profil.html">Profil</a></nav>
+    <span id="offline-status" class="offline" role="status">Menyiapkan akses luring…</span>
+  </div></header>
+  <main id="app"></main>
+  <noscript>Aktifkan JavaScript untuk memainkan Bit-Quest.</noscript>
+  <footer class="footer">Bit-Quest · Ekspedisi Kepulauan Langit · Berkembang bersama Bit.</footer>
+  <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>
