@@ -580,10 +580,11 @@ function reportCard(formal, final, total) {
     '<p><strong>Poin petualangan: '+adventureStats(student.id).score+'</strong> · Koin tersedia: '+coinBalance()+'</p><p>Bit berkata: “Terima kasih sudah mencoba dan belajar bersamaku!”</p><p class="muted">Rekap lokal siswa · Hasil percobaan dan latihan pada perangkat ini.</p><div class="actions"><button id="report-view" class="secondary">Tampilkan kartu untuk screenshot</button><a class="textlink" href="profil.html">Atur nama & Bit</a></div></section>';
 }
 
-const routes = { bonus: renderBonus, hadiah: renderRewards, skor: renderScoreboard, index: renderNewHome, profil: renderProfile, pilihan: renderChoices, "cek-awal": renderPretest, materi: renderModuleMaterial, peta: renderNewMap, simulasi: renderLevelGame, misi: renderFormative, sumatif: renderFinal, rekap: renderRecap };
+const routes = { lkpd: renderWorksheet, ekspedisi: renderExpedition, bonus: renderBonus, hadiah: renderRewards, skor: renderScoreboard, index: renderNewHome, profil: renderProfile, pilihan: renderChoices, "cek-awal": renderPretest, materi: renderModuleMaterial, peta: renderNewMap, simulasi: renderLevelGame, misi: renderFormative, sumatif: renderFinal, rekap: renderRecap };
 document.documentElement.dataset.bitColor = student.color;
 document.documentElement.dataset.accessory = student.accessory;
 (routes[page] || renderNewHome)();
+if (["index","peta","rekap"].includes(page)) app.insertAdjacentHTML("beforeend",questLinks());
 applyRewards();
 rewardHud();
 document.addEventListener("click", event => {
@@ -594,7 +595,7 @@ document.addEventListener("click", event => {
   if (!url.searchParams.has("modul")) url.searchParams.set("modul", moduleId);
   link.href = url.href;
 });
-if (page !== "index" && page !== "profil") {
+if (page !== "index" && page !== "profil" && page !== "ekspedisi") {
   const tag = document.createElement("p");
   tag.className = "student-tag";
   tag.textContent = (student.name ?  "Siswa " + student.name : "Profil utama") + " · Modul " + moduleId + " · " + config.title;

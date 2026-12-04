@@ -1026,3 +1026,11 @@ input[type=text],textarea { background: #fcfdfc; border-color: #a9c6d6; color: #
 /* Part 5: diagnostic guidance, never hides learning content. */
 .adaptive-panel{margin:1rem 0;padding:1rem;border:1px solid #8b75bc;border-radius:14px;background:#f6f1ff;color:#30234c;overflow-wrap:anywhere}
 .adaptive-panel p{margin:.5rem 0}.adaptive-panel details{margin:.6rem 0}.adaptive-panel button{min-height:44px}.adaptive-panel .textlink{display:inline-block;min-height:44px;padding-top:10px;color:#48328b}.adaptive-panel summary{cursor:pointer;min-height:44px;display:list-item;padding:.5rem 0}
+
+/* Part 6: worksheets and expedition assessment */
+.quest-sheet {display:grid;gap:16px;max-width:800px;margin:20px auto;min-width:0}
+.quest-sheet fieldset {min-width:0;margin:0}
+.quest-sheet legend {font-weight:800;padding:0 8px}
+.quest-option {display:flex;align-items:center;gap:12px;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:12px;margin:8px 0;cursor:pointer}
+.quest-option input[type=radio] {width:20px;height:20px;flex:none;accent-color:var(--purple)}
+.quest-sheet textarea {width:100%;min-height:120px}
