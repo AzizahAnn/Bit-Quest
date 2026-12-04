@@ -1,7 +1,7 @@
 "use strict";
-const CACHE_NAME = "bit-quest-adventure-v7";
+const CACHE_NAME = "bit-quest-adventure-v8";
 const FILES = [
-  "./", "./rewards.js", "./lesson1.js", "./bonus.html", "./hadiah.html", "./skor.html", "./profil.html", "./index.html", "./pilihan.html", "./cek-awal.html", "./materi.html",
+  "./", "./rewards.js", "./lesson1.js", "./lesson2.js", "./bonus.html", "./hadiah.html", "./skor.html", "./profil.html", "./index.html", "./pilihan.html", "./cek-awal.html", "./materi.html",
   "./peta.html", "./simulasi.html", "./misi.html", "./sumatif.html", "./rekap.html",
   "./style.css", "./app.js", "./offline.js", "./manifest.webmanifest",
   "./icon.svg", "./icon-192.png", "./icon-512.png"
