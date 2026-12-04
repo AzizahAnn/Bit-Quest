@@ -1943,3 +1943,33 @@ a:focus-visible {
   outline: 3px solid #76f4cb;
   outline-offset: 4px;
 }
+
+/* FIX KONTRAS MENU NAVIGASI AURORA */
+
+/* Menu normal */
+header nav a {
+  color: #edf2ff;
+  background: transparent;
+}
+
+/* Menu ketika disentuh atau diarahkan kursor */
+header nav a:hover {
+  color: #8df5de;
+  background: #263957;
+}
+
+/* Menu halaman yang sedang aktif */
+header nav a[aria-current="page"],
+header nav a.active {
+  color: #14283f !important;
+  background: #a5f3df !important;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+/* Menu aktif ketika diarahkan kursor */
+header nav a[aria-current="page"]:hover,
+header nav a.active:hover {
+  color: #14283f !important;
+  background: #c4faec !important;
+}
