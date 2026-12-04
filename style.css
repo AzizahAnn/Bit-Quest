@@ -1034,3 +1034,13 @@ input[type=text],textarea { background: #fcfdfc; border-color: #a9c6d6; color: #
 .quest-option {display:flex;align-items:center;gap:12px;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:12px;margin:8px 0;cursor:pointer}
 .quest-option input[type=radio] {width:20px;height:20px;flex:none;accent-color:var(--purple)}
 .quest-sheet textarea {width:100%;min-height:120px}
+
+/* Part 7 — consolidated local journey report */
+.journey-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.journey-summary div{border:1px solid #b7a6da;border-radius:14px;padding:12px;text-align:center;overflow-wrap:anywhere}
+.journey-summary strong{display:block;font-size:1.7rem}.journey-summary span{display:block;font-size:.9rem}
+.journey-ending{border:2px solid #9370d0;border-radius:16px;padding:16px;margin:16px 0}.journey-ending progress{width:100%;height:20px;accent-color:#7351b5}
+.journey-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.journey-module{border:1px solid #b7a6da;border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere}.journey-module dl{margin:12px 0}.journey-module dt{font-weight:700}.journey-module dd{margin:0 0 10px}.journey-module details p{white-space:pre-wrap}.journey-report textarea{width:100%}
+@media(max-width:850px){.journey-modules{grid-template-columns:1fr}}
+@media(max-width:480px){.journey-summary{grid-template-columns:1fr}.journey-module .actions{flex-wrap:wrap}}
+@media print{.journey-modules{display:block}.journey-module{break-inside:avoid;margin:10px 0}.journey-report button,.journey-report a{display:none!important}.journey-report{color:#111;background:#fff}.journey-report textarea{border:1px solid #aaa}}
