@@ -1776,3 +1776,170 @@ summary:focus-visible {
     color: #111111 !important;
   }
 }
+
+
+/* ==========================================
+   AURORA SKY — PERBAIKAN KONTRAS TEKS
+   ========================================== */
+
+/* Logo dan navigasi */
+header .brand {
+  color: #e5edff;
+}
+
+header nav a {
+  color: #edf2ff;
+}
+
+header nav a:hover {
+  color: #8cf5dc;
+}
+
+/* Status akses offline */
+.nav .offline {
+  color: #b8e8dc;
+}
+
+/* Judul utama beranda */
+.hero h1 {
+  color: #f5f7ff;
+}
+
+.hero h1 em {
+  color: #8df5de;
+  text-shadow: 0 0 20px #76f4cb30;
+}
+
+/* Label kecil pada latar antariksa */
+.eyebrow {
+  color: #a5e7de;
+}
+
+/* Deskripsi pada latar gelap */
+.lead,
+.muted {
+  color: #c6d3eb;
+}
+
+.hero .lead {
+  color: #d5dff2;
+}
+
+/* Percakapan maskot Bit */
+.hero-art .landing-speech,
+#landing-speech {
+  color: #f0f5ff;
+  text-shadow: 0 2px 5px #090e24;
+}
+
+/* Judul dan deskripsi peta dunia */
+.world-heading h2 {
+  color: #f5f7ff;
+}
+
+.world-heading .eyebrow {
+  color: #a5e7de;
+}
+
+#modul > .muted {
+  color: #d0dcef;
+}
+
+/* Tautan di latar gelap */
+.textlink {
+  color: #d9d3ff;
+}
+
+.textlink:hover {
+  color: #9af9e0;
+}
+
+/* Informasi siswa */
+.student-tag {
+  color: #b7f5df;
+}
+
+/* Footer */
+.footer,
+.footer a {
+  color: #c5cfe6;
+}
+
+/* ==========================================
+   TEKS GELAP PADA PANEL BERWARNA TERANG
+   ========================================== */
+
+.card,
+.stage,
+.island-info,
+.choice,
+.report {
+  color: #202a45;
+}
+
+.card .eyebrow,
+.stage .eyebrow,
+.report .eyebrow {
+  color: #6550ad;
+}
+
+.card .lead,
+.stage .lead,
+.card .muted,
+.stage .muted,
+.report .muted,
+.island-info .muted,
+.choice span,
+.badge span,
+.narration-panel .muted {
+  color: #52627c;
+}
+
+.card .textlink,
+.stage .textlink,
+.report .textlink,
+.island-info .textlink {
+  color: #59459a;
+}
+
+.card .textlink:hover,
+.stage .textlink:hover {
+  color: #38286f;
+}
+
+/* Percakapan Bit pada panel terang */
+.guide .bubble {
+  color: #23314a;
+}
+
+.guide > p {
+  color: #edf2ff;
+}
+
+/* Umpan balik dan hasil latihan */
+.card .notice,
+.stage .notice {
+  color: #70531e;
+}
+
+.card .equation,
+.stage .equation {
+  color: #d8faff;
+}
+
+.score {
+  color: #6550ad;
+}
+
+/* Teks penutup petualangan */
+.journey-ending h2,
+.journey-ending p {
+  color: #edf7ff;
+}
+
+/* Memperjelas fokus keyboard */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #76f4cb;
+  outline-offset: 4px;
+}
