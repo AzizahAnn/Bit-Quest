@@ -463,6 +463,7 @@ function renderNewMap() {
 function renderModuleMaterial() {
   if (moduleId === "1") { renderChapterOne(); return; }
   if (moduleId === "2") { renderChapterTwo(); return; }
+  if (moduleId === "3") { renderChapterThree(); return; }
   const groups = moduleId === "3";
   const narrative = groups ? "Kelompokkan dari kanan: tiga bit untuk satu digit oktal, empat bit untuk satu digit heksadesimal. Tambahkan nol di kiri jika perlu." :
     "Oktal memakai digit 0 sampai 7. Heksadesimal memakai 0 sampai 9 dan A sampai F. Nilai A sampai F adalah 10 sampai 15.";
