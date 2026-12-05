@@ -1989,18 +1989,6 @@ header nav a.active:hover {
 @media(max-width: 480px) { .bit-help { right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); } .bit-help .bit-help-toggle { width: 48px; height: 48px; min-height: 48px; } }
 @media print { .bit-help { display: none !important; } .has-bit-help { padding-bottom: 0; } }
 
-/* v24 — Misi akhir bertahap, scoped to expedition page */
-.exp-mission{max-width:900px;margin:24px auto;min-width:0}
-.exp-mission [hidden]{display:none!important}
-.exp-overview{margin-bottom:24px}
-.exp-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.exp-progress-head h2{margin:0;font-size:1.25rem;color:#23314a}
-#exp-count{color:#48328b}#exp-progress{width:100%;height:16px;accent-color:#6550ad;margin:14px 0}
-.exp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.exp-tabs .exp-tab{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;background:#e9e7f7;color:#23314a;border:2px solid #c5c2de;border-radius:12px;box-shadow:none;min-width:0;white-space:normal;padding:12px;min-height:80px;overflow-wrap:anywhere}
-.exp-tabs .exp-tab[aria-pressed=true]{background:#d6f8ef;color:#14283f;border-color:#3b8276}
-.exp-tab small,.exp-tab span{font-size:.78rem}
-.exp-section-title{margin:20px 0;color:#edf2ff;scroll-margin-top:20px}.exp-section-title h2,.exp-section-title p{color:#edf2ff}.exp-section-title h2{scroll-margin-top:24px}
-.exp-question{margin:0 0 14px;min-width:0;color:#23314a;overflow-wrap:anywhere}.exp-question-no{display:inline-block;background:#e9e3f9;color:#48328b;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.85rem;margin-bottom:8px}.exp-question .exp-prompt{color:#23314a;font-weight:700;margin:6px 0 14px}.exp-question .quest-option{color:#23314a;min-height:48px}.exp-question .quest-option:has(input:checked){background:#e4f8f4;border-color:#448b80}.exp-question input:focus-visible{outline:3px solid #6550ad;outline-offset:3px}
-.exp-controls{margin-top:16px;position:sticky;bottom:0;z-index:10;padding-bottom:16px;padding-right:76px;color:#23314a;border:1px solid #bab4dc;box-shadow:0 -3px 15px #11192e30}.exp-controls #exp-message{color:#873b17;font-weight:600;margin:0 0 8px}.exp-controls #exp-message:empty{display:none}.exp-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.exp-actions button{min-height:44px}.exp-actions button:disabled{opacity:.55;cursor:not-allowed}.exp-controls .textlink{color:#48328b}
-@media(max-width:600px){.exp-tabs{grid-template-columns:1fr;gap:6px}.exp-tabs .exp-tab{min-height:44px;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center}.exp-tab small{grid-column:2}.exp-controls{padding:12px 70px 12px 12px}.exp-actions{display:grid;grid-template-columns:1fr}.exp-actions button{width:100%;white-space:normal}.exp-overview,.exp-question{padding:16px}.exp-section-title h2{font-size:1.2rem}}
+/* Fix label misi akhir: judul berada di dalam kartu, bukan di garis border. */
+#exp-form .exp-question {min-width:0;margin:0;}
+#exp-form .exp-question-title {display:block;position:static;margin:0 0 12px;padding:0;font-size:1rem;line-height:1.45;font-weight:800;color:var(--ink);overflow-wrap:anywhere;}
